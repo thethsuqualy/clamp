@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .parent {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 1rem;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: subgrid;
+            /* shares parent’s column tracks */
+            grid-column: 1 / -1;
+            /* span full width of parent */
+            gap: 1rem;
+        }
+
+        .article {
+            grid-column: 2;
+            /* middle column */
+        }
+
+        .sidebar {
+            grid-column: 3;
+            /* right column */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="parent">
+        <header>Header</header>
+        <section class="content">
+            <div class="article">
+                <h2>Article title</h2>
+                <p>Lorem ipsum dolor sit amet...</p>
+            </div>
+            <aside class="sidebar">
+                <p>Sidebar info</p>
+            </aside>
+        </section>
+        <footer>Footer</footer>
+    </div>
+
+
+</body>
+
+</html>

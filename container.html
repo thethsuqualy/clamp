@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #ccc;
+            border-radius: 1rem;
+            overflow: hidden;
+            container-type: inline-size;
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* When the card's width >= 500px, make a horizontal layout */
+        @container (max-width: 500px) {
+            .card {
+                flex-direction: row;
+            }
+
+            .card img {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section class="cards">
+        <div class="card">
+            <img src="https://picsum.photos/300" alt="">
+            <div class="content">
+                <h2>Card One</h2>
+                <p>This card layout changes based on its own width!</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/301" alt="">
+            <div class="content">
+                <h2>Card Two</h2>
+                <p>Each card adapts independently.</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

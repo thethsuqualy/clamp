@@ -56,13 +56,12 @@
         display: flex;
         gap: 30px;
         padding: 20px;
-        /* flex-wrap: wrap;   */
+        flex-wrap: wrap;  
         align-items: center;
         justify-content: center;     
     }
 
     .image-row img{
-        /* width: 400px; */
         width: clamp(200px, 30vw, 400px);
         height: auto;
         border-radius: 10px;
@@ -82,7 +81,7 @@
     } */
 
     /* ---------- CARDS ---------- */
-    .cards {
+    /* .cards {
         display: grid;
         gap: 20px;
         padding: 20px;
@@ -94,16 +93,15 @@
         padding: 16px;
         border-radius: clamp(8px, 1vw, 20px);
         box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-    }
+    } */
 
     /* ---------- GRID WITH CLAMP ---------- */
     .grid-demo {
         padding: 20px;
         display: grid;
         gap: 20px;
-      /* grid-template-columns: 1fr clamp(150px, 25vw, 300px) 1fr; */
-        grid-template-columns: repeat(auto-fill,
-            minmax(clamp(150px, 25vw, 300px), 1fr));
+      grid-template-columns: 1fr clamp(150px, 25vw, 300px) 1fr;
+
     }
 
     .grid-box {
@@ -138,7 +136,7 @@
 </section>
 
 <!-- CARDS -->
-<section class="container">
+<!-- <section class="container">
     <h2>Cards using clamp()</h2>
     <div class="cards">
         <div class="card">
@@ -156,7 +154,7 @@
             <p>Resize the window to see the clamp() magic!</p>
         </div>
     </div>
-</section>
+</section> -->
 
 <!-- RESPONSIVE GRID -->
 <section class="container">
@@ -168,7 +166,6 @@
         <div class="grid-box">Box 4</div>
         <div class="grid-box">Box 5</div>
         <div class="grid-box">Box 6</div>
-        <div class="grid-box">Box 7</div>
     </div>
 </section>
 

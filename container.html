@@ -7,133 +7,73 @@
     <title>Document</title>
 
     <style>
-        /* .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 10px;
+        .container {
+            display: flex;
+            gap: 20px;
+            font-family: sans-serif;
+            margin: 20px;
+        }
+
+        .sidebar {
+            width: 200px;
+            background-color: #f0f0f0;
+            padding: 10px;
+        }
+
+        .component {
+            flex: 1;
+            container-type: inline-size;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background-color: #e0f7fa;
+            padding: 10px;
+            border-radius: 8px;
         }
 
         .card {
-            display: flex;
-            flex-direction: column;
-            border: 2px solid #ccc;
-            border-radius: 1rem;
-            overflow: hidden;
-            container-type: inline-size;
+            background-color: #cce5ff;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
         }
 
-        .card img {
-            width: 100%;
-            height: auto;
+        @container (max-width: 900px) {
+            .card {
+                background-color: #a7b1bb;
+                font-size: 16px;
+            }
         }
 
         @container (max-width: 500px) {
             .card {
-                flex-direction: row;
+                background-color: #3399ff;
+                font-size: 18px;
             }
-
-            .card img {
-                width: 100%;
-            }
-        } */
-
-        /* Layout */
-/* Main layout: two columns */
-.container {
-  display: flex;
-  gap: 20px;
-  font-family: sans-serif;
-  margin: 20px;
-}
-
-/* Sidebar */
-.sidebar {
-  width: 200px;
-  background-color: #f0f0f0;
-  padding: 10px;
-}
-
-/* Component (right column) */
-.component {
-  flex: 1;
-  container-type: inline-size; /* Enable container queries based on component width */
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  background-color: #e0f7fa;
-  padding: 10px;
-  border-radius: 8px;
-}
-
-/* Cards inside component */
-.card {
-  background-color: #cce5ff;
-  padding: 15px;
-  border-radius: 8px;
-  font-size: 14px;
-  transition: all 0.3s;
-}
-
-/* Container queries for cards */
-@container (max-width: 900px) {
-  .card {
-    background-color: #a7b1bb;
-    font-size: 16px;
-  }
-}
-
-@container (max-width: 500px) {
-  .card {
-    background-color: #3399ff;
-    font-size: 18px;
-  }
-}
-
-
+        }
     </style>
 </head>
 
 <body>
-  <div class="container">
-  <div class="sidebar">
-    <h2>Sidebar</h2>
-    <p>Sidebar content here</p>
-  </div>
-  
-  <div class="component">
-    <div class="card">
-      <h2>Card 1</h2>
-      <p>This card adapts to the component width.</p>
-    </div>
-    <div class="card">
-      <h2>Card 2</h2>
-      <p>This card also adapts to the component width.</p>
-    </div>
-  </div>
-</div>
-
-
-   
-   
-    <!-- <section class="cards">
-        <div class="card">
-            <img src="https://picsum.photos/300" alt="">
-            <div class="content">
-                <h2>Card One</h2>
-                <p>This card layout changes based on its own width!</p>
-            </div>
+    <div class="container">
+        <div class="sidebar">
+            <h2>Sidebar</h2>
+            <p>Sidebar content here</p>
         </div>
 
-        <div class="card">
-            <img src="https://picsum.photos/301" alt="">
-            <div class="content">
-                <h2>Card Two</h2>
-                <p>Each card adapts independently.</p>
+        <div class="component">
+            <div class="card">
+                <h2>Card 1</h2>
+                <p>This card adapts to the component width.</p>
+            </div>
+            <div class="card">
+                <h2>Card 2</h2>
+                <p>This card also adapts to the component width.</p>
             </div>
         </div>
-    </section> -->
+    </div>
 
-    
 </body>
 
 </html>

@@ -1,173 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<title>Clamp Examples Demo</title>
+    <meta charset="UTF-8">
+    <title>Clamp Examples Demo</title>
 
-<style>
-    /* ---------- GLOBAL ---------- */
-    body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        background: #f6f6f6;
-        line-height: 1.5;
-    }
+    <style>
+        /* ---------- GLOBAL ---------- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f6f6f6;
+            line-height: 1.5;
+        }
 
-    h2 {
-        padding: 20px;
-    }
+        h2 {
+            padding: 20px;
+        }
 
-    section {
-        margin-bottom: 40px;
-    }
+        section {
+            margin-bottom: 40px;
+        }
 
-    /* ---------- NAVBAR ---------- */
+        /* ---------- NAVBAR ---------- */
 
-    .container{
-        max-width: 1920px;
-        width: 100%;
-        margin: 0 auto;
-    }
-    .navbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        height: clamp(50px, 8vw, 90px);
-        padding: 0 clamp(1rem, 3vw, 3rem);
-        background: #111;
-        color: white;
-    }
+        .container {
+            max-width: 1920px;
+            width: 100%;
+            margin: 0 auto;
+        }
 
-    .navbar-logo {
-        width: clamp(80px, 10vw, 150px);
-    }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: clamp(50px, 8vw, 90px);
+            padding: 0 clamp(1rem, 3vw, 3rem);
+            background: #111;
+            color: white;
+        }
 
-    .navbar ul {
-        display: flex;
-        gap: clamp(10px, 3vw, 40px);
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
+        .navbar-logo {
+            width: clamp(80px, 10vw, 150px);
+        }
 
-    /* ---------- IMAGE EXAMPLES ---------- */
-    .image-row {
-        display: flex;
-        gap: 30px;
-        padding: 20px;
-        flex-wrap: wrap;  
-        align-items: center;
-        justify-content: center;     
-    }
+        .navbar ul {
+            display: flex;
+            gap: clamp(10px, 3vw, 40px);
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
 
-    .image-row img{
-        width: clamp(200px, 30vw, 400px);
-        height: auto;
-        border-radius: 10px;
-    }
+        /* ---------- IMAGE EXAMPLES ---------- */
+        .image-row {
+            display: flex;
+            gap: 30px;
+            padding: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
 
-    /* img.responsive {
-        width: clamp(200px, 50vw, 600px);
-        height: auto;
-        border-radius: 10px;
-    }
+        .image-row img {
+            width: clamp(200px, 30vw, 400px);
+            height: auto;
+            border-radius: 10px;
+        }
 
-    .avatar {
-        width: clamp(40px, 6vw, 80px);
-        height: clamp(40px, 6vw, 80px);
-        border-radius: 50%;
-        object-fit: cover;
-    } */
+        /* ---------- GRID WITH CLAMP ---------- */
+        .grid-demo {
+            padding: 20px;
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr clamp(150px, 25vw, 300px) 1fr;
 
-    /* ---------- CARDS ---------- */
-    /* .cards {
-        display: grid;
-        gap: 20px;
-        padding: 20px;
-        grid-template-columns: 1fr clamp(200px, 30vw, 450px) 1fr;
-    }
+        }
 
-    .card {
-        background: white;
-        padding: 16px;
-        border-radius: clamp(8px, 1vw, 20px);
-        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-    } */
-
-    /* ---------- GRID WITH CLAMP ---------- */
-    .grid-demo {
-        padding: 20px;
-        display: grid;
-        gap: 20px;
-      grid-template-columns: 1fr clamp(150px, 25vw, 300px) 1fr;
-
-    }
-
-    .grid-box {
-        background: #ddd;
-        padding: clamp(1rem, 2vw, 2rem);
-        border-radius: 10px;
-        text-align: center;
-    }
-</style>
+        .grid-box {
+            background: #ddd;
+            padding: clamp(1rem, 2vw, 2rem);
+            border-radius: 10px;
+            text-align: center;
+        }
+    </style>
 </head>
 
 <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <img src="./image/mv_01.jpg" class="navbar-logo">
+        <ul>
+            <li>Home</li>
+            <li>About</li>
+            <li>Contact</li>
+        </ul>
+    </nav>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-    <img src="./image/mv_01.jpg" class="navbar-logo">
-    <ul>
-        <li>Home</li>
-        <li>About</li>
-        <li>Contact</li>
-    </ul>
-</nav>
-
-<!-- IMAGES -->
-<section class="container">
-    <h2>Images using clamp()</h2>
-    <div class="image-row">
-        <img src="./image/mv_01.jpg" class="responsive">
-        <img src="./image/mv_02.jpg" class="avatar">
-        <img src="./image/mv_03.jpg" class="avatar">
-    </div>
-</section>
-
-<!-- CARDS -->
-<!-- <section class="container">
-    <h2>Cards using clamp()</h2>
-    <div class="cards">
-        <div class="card">
-            <h3>Card One</h3>
-            <p>This card grows and shrinks without media queries.</p>
+    <!-- IMAGES -->
+    <section class="container">
+        <h2>Images using clamp()</h2>
+        <div class="image-row">
+            <img src="./image/mv_01.jpg" class="responsive">
+            <img src="./image/mv_02.jpg" class="avatar">
+            <img src="./image/mv_03.jpg" class="avatar">
         </div>
+    </section>
 
-        <div class="card">
-            <h3>Card Two</h3>
-            <p>Padding, border-radius, and width are all fluid.</p>
+    <!-- RESPONSIVE GRID -->
+    <section class="container">
+        <h2>Responsive Grid using clamp()</h2>
+        <div class="grid-demo">
+            <div class="grid-box">Box 1</div>
+            <div class="grid-box">Box 2</div>
+            <div class="grid-box">Box 3</div>
+            <div class="grid-box">Box 4</div>
+            <div class="grid-box">Box 5</div>
+            <div class="grid-box">Box 6</div>
         </div>
-
-        <div class="card">
-            <h3>Card Three</h3>
-            <p>Resize the window to see the clamp() magic!</p>
-        </div>
-    </div>
-</section> -->
-
-<!-- RESPONSIVE GRID -->
-<section class="container">
-    <h2>Responsive Grid using clamp()</h2>
-    <div class="grid-demo">
-        <div class="grid-box">Box 1</div>
-        <div class="grid-box">Box 2</div>
-        <div class="grid-box">Box 3</div>
-        <div class="grid-box">Box 4</div>
-        <div class="grid-box">Box 5</div>
-        <div class="grid-box">Box 6</div>
-    </div>
-</section>
-
+    </section>
 </body>
+
 </html>
